@@ -1,0 +1,262 @@
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #001f24;
+            color: #ffffff;
+            /* padding: 40px 20px; */
+            padding: 0;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px 15px; /* Foi adicionado 15px nas laterais */
+        }
+
+        h1 {
+            font-weight: 300;
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            letter-spacing: 1px;
+        }
+
+        .metro-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            grid-auto-rows: 140px;
+            gap: 10px;
+        }
+
+        /* Configuração base dos blocos */
+        .tile {
+            position: relative;
+            padding: 15px;
+            cursor: pointer;
+            transition: transform 0.1s ease, filter 0.2s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .tile:hover {
+            transform: scale(0.98);
+            filter: brightness(1.1);
+        }
+
+        .tile .icon {
+            font-size: 2rem;
+            align-self: flex-start;
+        }
+
+        .tile .title {
+            font-size: 0.95rem;
+            font-weight: 600;
+            word-wrap: break-word;
+        }
+
+        /* Tamanhos dos blocos */
+        .tile.small {
+            grid-column: span 1;
+            grid-row: span 1;
+        }
+
+        .tile.medium-width {
+            grid-column: span 2;
+            grid-row: span 1;
+        }
+
+        .tile.medium-height {
+            grid-column: span 1;
+            grid-row: span 2;
+        }
+
+        .tile.large {
+            grid-column: span 2;
+            grid-row: span 2;
+        }
+
+        .tile.extra-wide {
+            grid-column: span 4;
+            grid-row: span 1;
+        }
+
+        /* Cores */
+        .bg-blue { background-color: #0078d7; }
+        .bg-green { background-color: #107c41; }
+        .bg-red { background-color: #d83b01; }
+        .bg-purple { background-color: #b4009e; }
+        .bg-orange { background-color: #ff8c00; }
+        .bg-teal { background-color: #008272; }
+
+        /* Janela Expandida */
+        .overlay-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-color: rgba(0, 0, 0, 0.85);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .overlay-modal.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-content {
+            background-color: #1f1f1f;
+            width: 90%;
+            max-width: 1000px;
+            height: 85vh;
+            padding: 30px;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            display: flex;
+            flex-direction: column;
+            animation: scaleUp 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes scaleUp {
+            from { transform: scale(0.9); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .modal-header {
+            margin-bottom: 20px;
+            border-bottom: 1px solid #333;
+            padding-bottom: 15px;
+        }
+
+        .modal-title {
+            font-size: 1.8rem;
+            font-weight: 300;
+        }
+
+        /* Imagem do trabalho */
+        .image-container {
+            flex: 1;
+            background-color: #2d2d2d;
+            border: 2px dashed #444;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .image-container img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            display: none; 
+        }
+
+        .placeholder-text {
+            color: #888;
+            text-align: center;
+            font-size: 1.1rem;
+            padding: 20px;
+        }
+
+        /* Rodapé */
+        .metro-footer {
+            margin-top: 70px;
+            padding: 13px 20px;
+            text-align: left;
+            background-color: #001518; 
+            border-top: 4px solid #0078d7;
+        }
+
+        .metro-footer h2 {
+            font-size: 1.5rem;
+            font-weight: 400;
+            margin-bottom: 8px;
+            letter-spacing: 0.5px;
+        }
+
+        .metro-footer h3 {
+            font-size: 1.1rem;
+            font-weight: 300;
+            color: #b3b3b3;
+            margin-bottom: 20px;
+        }
+
+        .metro-footer p {
+            font-size: 0.9rem;
+            color: #777;
+            /* text-transform: uppercase; */
+            letter-spacing: 1px;
+            text-align: center;
+        }
+
+        .metro-footer a {
+            color: #0078d7; /* Usa a cor azul do seu design */
+            text-decoration: none; /* Remove o sublinhado */
+        }
+
+        .metro-footer a:hover {
+            text-decoration: underline; /* Mostra sublinhado ao passar o rato */
+        }
+
+/* Responsividade */
+@media (max-width: 768px) {
+    .tile.extra-wide {
+        grid-column: span 2; 
+    }
+}
+
+@media (max-width: 600px) {
+    h1 {
+        font-size: 2rem;
+    }
+
+    .metro-grid {
+        grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+        grid-auto-rows: 130px;
+    }
+
+    .tile.medium-width,
+    .tile.large,
+    .tile.extra-wide {
+        grid-column: span 2;
+    }
+
+    .modal-content {
+        width: 95%;
+        padding: 15px;
+        height: 75vh;
+    }
+
+    .modal-title {
+        font-size: 1.4rem;
+    }
+}
+
+@media (max-width: 400px) {
+    .metro-grid {
+        grid-template-columns: 1fr;
+        grid-auto-rows: 120px;
+    }
+
+    .tile.small,
+    .tile.medium-width,
+    .tile.medium-height,
+    .tile.large,
+    .tile.extra-wide {
+        grid-column: span 1;
+        grid-row: span 1;
+    }
+}

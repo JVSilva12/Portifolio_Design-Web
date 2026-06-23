@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    
+    <title>Portfólio Metro UI</title>
+    
+</head>
+<body>
+
+    <div class="container">
+        <h1>Início</h1>
+        
+        <div class="metro-grid">
+            
+            <div class="tile medium-width bg-blue" onclick="openProject('Tela de Registros', 'src/registros.png')">
+                <div class="icon">📝</div>
+                <div class="title">Tela de Registros</div>
+            </div>
+
+            <div class="tile small bg-green" onclick="openProject('Tela Busca e Texto', 'src/busca_e_texto.png')">
+                <div class="icon">📝</div>
+                <div class="title">Busca e Texto</div>
+            </div>
+
+            <div class="tile small bg-red" onclick="openProject('Tela de impressão 3D', 'src/impressora_3d.png')">
+                <div class="icon">⚙️</div>
+                <div class="title">Impressora 3D</div>
+            </div>
+
+            <div class="tile medium-height bg-purple" onclick="openProject('Tela de Alerta', 'src/tela_alerta.png')">
+                <div class="icon">⚠️</div>
+                <div class="title">Tela de Alerta</div>
+            </div>
+
+            <div class="tile large bg-orange" onclick="openProject('Tela de GoldTube', 'src/goldtube.png')">
+                <div class="icon">🖥️</div>
+                <div class="title">Goldtube</div>
+            </div>
+
+            <div class="tile extra-wide bg-teal" onclick="openProject('Tela de Gerenciador de Arquivos', 'src/arquivo_gerenciador.png')">
+                <div class="icon">👤</div>
+                <div class="title">Gerenciador de Arquivos</div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="overlay-modal" id="modalOverlay" onclick="closeProject(event)">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <h2 class="modal-title" id="modalTitle">Nome do Trabalho</h2>
+            </div>
+            <div class="image-container">
+                <img id="projectImage" src="" alt="Visualização do Trabalho">
+                <div class="placeholder-text" id="placeholderText">
+                    <p>Espaço reservado para a imagem do projeto</p>
+                    <small style="display:block; margin-top: 8px; color: #666;">Insira o caminho correto no parâmetro da função openProject()</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="metro-footer">
+        <h2>Portfólio de trabalhos (Etapas N1 e N2)</h2>
+        <h3>Design Web - Prof.: Ricardo Lenz</h3>
+        <p>Todos os direitos reservados</p>
+        <p>&copy; <a  href="http://github.com/JVSilva12" target="_blank">João Vitor da Silva</a> </p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
